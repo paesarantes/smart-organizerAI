@@ -1,0 +1,50 @@
+
+from pathlib import Path
+from organizador import organizar_arquivos as organizar_arquivos_backend
+
+
+def main():
+    
+    print("=" * 50)
+    print("          SMART ORGANIZER AI")
+    print("=" * 50)
+
+    print("\nEscolha a pasta que deseja organizar.")
+    print("Digite o caminho completo abaixo.\n")
+
+    caminho = input("Caminho da pasta: ").strip().strip('"')
+
+    entrada = Path(caminho).expanduser()
+
+    if not entrada.exists():
+
+        print("\nErro: essa pasta não existe!")
+        return
+
+    if not entrada.is_dir():
+
+        print("\nErro: o caminho informado não é uma pasta!")
+        return
+
+    print(f"\nPasta selecionada: {entrada}")
+    print("\nIniciando análise dos arquivos...\n")
+
+    confirmar = input(
+        "Deseja iniciar a organização? (s/n): "
+    ).strip().lower()
+
+    if confirmar != "s":
+        print("\nOperação cancelada.")
+        return
+
+    organizar_arquivos_backend(
+        entrada=entrada,
+        dry_run=False,
+        usar_ia=True
+    )
+
+    print("\nOrganização finalizada!")
+
+
+if __name__ == "__main__":
+    main()  
